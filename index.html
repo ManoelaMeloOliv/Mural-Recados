@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mural de Recados - Sistema Interativo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1><i class="fas fa-thumbtack"></i> Mural de Recados</h1>
+            <p class="subtitle">Compartilhe suas mensagens de forma interativa</p>
+        </div>
+        <button id="dark-mode-toggle" class="dark-toggle">
+            🌙
+        </button>
+    </header>
+
+    <main class="container main-content">
+
+        <section class="message-form-section">
+            <div class="form-header">
+                <h2 id="form-title">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Nova Mensagem</span>
+                </h2>
+            </div>
+
+            <div class="form-container">
+                <div class="input-group">
+                    <label for="message-title">
+                         <h2>Título </h2>
+                    </label>
+                    <input type="text" id="message-title" placeholder="Digite o título da sua mensagem..."
+                        maxlength="100" autocomplete="off">
+                    <span class="error-message" id="title-error"></span>
+                    <span class="char-counter"><span id="title-counter">0</span>/100</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="message-content">
+                        <i class="fas fa-comment-dots"></i> Mensagem 
+                    </label>
+                    <textarea id="message-content" placeholder="Escreva sua mensagem aqui..." rows="5"
+                        maxlength="500"></textarea>
+                    <span class="error-message" id="content-error"></span>
+                    <span class="char-counter"><span id="content-counter">0</span>/500</span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="submit-btn" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        <span>Publicar Mensagem</span>
+                    </button>
+                    <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;">
+                        <i class="fas fa-times"></i>
+                        <span>Cancelar</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="messages-section">
+            <div class="section-header">
+                <h2><i class="fas fa-list"></i> Mensagens Publicadas</h2>
+                <div class="messages-count">
+                    Total: <span id="total-messages">0</span>
+                </div>
+            </div>
+
+            <div id="loading-indicator" class="loading-container">
+                <div class="spinner"></div>
+                <p>Carregando mensagens...</p>
+            </div>
+
+            <div id="messages-grid" class="messages-grid"></div>
+
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <i class="fas fa-inbox"></i>
+                <p>Nenhuma mensagem encontrada</p>
+                <small>Seja o primeiro a compartilhar algo!</small>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 Mural de Recados. Todos os direitos reservados. Manu</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
